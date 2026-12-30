@@ -82,6 +82,7 @@ class MainActivity : FragmentActivity() {
             val rippleTrigger by viewModel.unlockRippleTrigger.collectAsStateWithLifecycle()
             val robotEmotion by viewModel.robotEmotion.collectAsStateWithLifecycle()
             val isListening by viewModel.isListening.collectAsStateWithLifecycle()
+            val isSpeaking by viewModel.isSpeaking.collectAsStateWithLifecycle()
             val lastMessage by viewModel.lastAssistantMessage.collectAsStateWithLifecycle()
             val toastMessage by viewModel.toastMessage.collectAsStateWithLifecycle()
 
@@ -118,6 +119,7 @@ class MainActivity : FragmentActivity() {
                                 liveOverlayWidgets = liveOverlayWidgets,
                                 robotEmotion = robotEmotion,
                                 isListening = isListening,
+                                isSpeaking = isSpeaking,
                                 lastMessage = lastMessage,
                                 unlockRippleTrigger = rippleTrigger,
                                 onExit = { viewModel.closeLockScreen() },
@@ -126,6 +128,7 @@ class MainActivity : FragmentActivity() {
                                     viewModel.completeUnlock(method, label)
                                 },
                                 onSwitchWallpaper = { viewModel.setWallpaper(it) },
+                                onSelectCompanionGender = { viewModel.setCompanionGender(it) },
                                 onSwitchWeather = { viewModel.setWeather(it) },
                                 onVoiceQuery = { viewModel.handleAssistantQuery(it) },
                                 onStartListening = { viewModel.startVoiceListening() },
@@ -163,6 +166,7 @@ class MainActivity : FragmentActivity() {
                                     NavTab.STYLES -> AtmospheresScreen(
                                         settings = settings,
                                         onSelectWallpaper = { viewModel.setWallpaper(it) },
+                                        onSelectCompanionGender = { viewModel.setCompanionGender(it) },
                                         onPreviewLive = { mode ->
                                             viewModel.setWallpaper(mode)
                                             viewModel.openLockScreen()

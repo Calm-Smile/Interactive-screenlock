@@ -7,7 +7,9 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import com.example.data.model.AppLanguage
+import com.example.data.model.CompanionGender
 import com.example.data.model.RobotEmotion
 import com.example.data.model.WeatherEffect
 import java.text.SimpleDateFormat
@@ -37,15 +39,31 @@ class OfflineAssistantEngine(private val context: Context) {
         }
     }
 
-    fun speak(text: String, language: AppLanguage, enabled: Boolean) {
-        if (!enabled || !ttsReady) return
+    fun speak(
+        text: String,
+        language: AppLanguage,
+        enabled: Boolean,
+        gender: CompanionGender = CompanionGender.FEMALE,
+        onSpeakingChanged: (Boolean) -> Unit = {}
+    ) {
+        if (!enabled || !ttsReady) {
+            onSpeakingChanged(false)
+            return
+        }
         try {
             val locale = if (language == AppLanguage.ARABIC) Locale("ar") else Locale.ENGLISH
             tts?.language = locale
-            tts?.setSpeechRate(0.95f)
-            tts?.setPitch(1.04f)
+            tts?.setSpeechRate(if (gender == CompanionGender.MALE) 0.92f else 0.96f)
+            tts?.setPitch(if (gender == CompanionGender.MALE) 0.84f else 1.08f)
+            tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                override fun onStart(utteranceId: String?) = onSpeakingChanged(true)
+                override fun onDone(utteranceId: String?) = onSpeakingChanged(false)
+                @Deprecated("Deprecated in Java")
+                override fun onError(utteranceId: String?) = onSpeakingChanged(false)
+            })
             tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "sukoon_noor_${System.currentTimeMillis()}")
         } catch (_: Exception) {
+            onSpeakingChanged(false)
         }
     }
 

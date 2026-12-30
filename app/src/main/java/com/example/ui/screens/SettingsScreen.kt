@@ -47,6 +47,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextAlign
+import com.example.BuildConfig
 import com.example.data.model.AppLanguage
 import com.example.data.model.TimeoutOption
 import com.example.data.model.UserSettings
@@ -244,7 +246,19 @@ fun SettingsScreen(
             }
         }
 
-        item { Spacer(Modifier.height(18.dp)) }
+        item {
+            Text(
+                text = "${strings.appName} v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp)
+            )
+        }
+
+        item { Spacer(Modifier.height(14.dp)) }
     }
 
     if (showPatternEditor) {

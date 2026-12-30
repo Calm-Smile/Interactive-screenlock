@@ -1,4 +1,4 @@
-enum WallpaperMode { koiPond, grassField, aiCompanion, wallWatch, auroraFlux }
+enum WallpaperMode { koiPond, grassField, gestureCompanion, aiCompanion, wallWatch, auroraFlux }
 
 enum WeatherMode { clearNight, rain, storm, mist, desertWind, snow }
 
@@ -30,6 +30,8 @@ class SukoonStrings {
         return isArabic ? 'بركة الكوي' : 'Koi Pond';
       case WallpaperMode.grassField:
         return isArabic ? 'حقل العشب' : 'Grass Field';
+      case WallpaperMode.gestureCompanion:
+        return isArabic ? 'الرفيقة التفاعلية' : 'Gesture Companion';
       case WallpaperMode.aiCompanion:
         return isArabic ? 'نور الذكي' : 'Noor AI';
       case WallpaperMode.wallWatch:

@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.model.AppLanguage
+import com.example.data.model.CompanionGender
 import com.example.data.model.TimeoutOption
 import com.example.data.model.UserSettings
 import com.example.data.model.WallpaperMode
@@ -26,6 +27,7 @@ class SukoonPreferences(private val context: Context) {
         val DARK_THEME = booleanPreferencesKey("dark_theme")
         val LANGUAGE = stringPreferencesKey("language")
         val ACTIVE_WALLPAPER = stringPreferencesKey("active_wallpaper")
+        val COMPANION_GENDER = stringPreferencesKey("companion_gender")
         val WEATHER_EFFECT = stringPreferencesKey("weather_effect")
         val TIMEOUT_SECONDS = intPreferencesKey("timeout_seconds")
         val AUTO_UNLOCK_ENABLED = booleanPreferencesKey("auto_unlock_enabled")
@@ -50,6 +52,7 @@ class SukoonPreferences(private val context: Context) {
             darkTheme = prefs[Keys.DARK_THEME] ?: true,
             language = AppLanguage.fromCode(prefs[Keys.LANGUAGE] ?: AppLanguage.ENGLISH.code),
             activeWallpaper = WallpaperMode.fromId(prefs[Keys.ACTIVE_WALLPAPER] ?: WallpaperMode.KOI_POND.id),
+            companionGender = CompanionGender.fromId(prefs[Keys.COMPANION_GENDER] ?: CompanionGender.FEMALE.id),
             weatherEffect = WeatherEffect.fromId(prefs[Keys.WEATHER_EFFECT] ?: WeatherEffect.RAIN.id),
             timeoutOption = TimeoutOption.fromSeconds(prefs[Keys.TIMEOUT_SECONDS] ?: TimeoutOption.SEC_30.seconds),
             autoUnlockEnabled = prefs[Keys.AUTO_UNLOCK_ENABLED] ?: true,
@@ -77,6 +80,10 @@ class SukoonPreferences(private val context: Context) {
 
     suspend fun setWallpaper(mode: WallpaperMode) {
         context.sukoonDataStore.edit { it[Keys.ACTIVE_WALLPAPER] = mode.id }
+    }
+
+    suspend fun setCompanionGender(gender: CompanionGender) {
+        context.sukoonDataStore.edit { it[Keys.COMPANION_GENDER] = gender.id }
     }
 
     suspend fun setWeather(effect: WeatherEffect) {

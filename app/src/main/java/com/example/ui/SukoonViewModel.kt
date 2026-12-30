@@ -15,6 +15,7 @@ import com.example.data.local.TrustedZoneEntity
 import com.example.data.local.UnlockEventEntity
 import com.example.data.model.AppLanguage
 import com.example.data.model.AssistantMessage
+import com.example.data.model.CompanionGender
 import com.example.data.model.NavTab
 import com.example.data.model.RobotEmotion
 import com.example.data.model.SystemTelemetry
@@ -101,6 +102,9 @@ class SukoonViewModel(application: Application) : AndroidViewModel(application) 
 
     private val _isListening = MutableStateFlow(false)
     val isListening: StateFlow<Boolean> = _isListening.asStateFlow()
+
+    private val _isSpeaking = MutableStateFlow(false)
+    val isSpeaking: StateFlow<Boolean> = _isSpeaking.asStateFlow()
 
     private val _lastAssistantMessage = MutableStateFlow<AssistantMessage?>(null)
     val lastAssistantMessage: StateFlow<AssistantMessage?> = _lastAssistantMessage.asStateFlow()
@@ -249,7 +253,23 @@ class SukoonViewModel(application: Application) : AndroidViewModel(application) 
                 reply = result.reply,
                 emotion = result.emotion
             )
-            assistantEngine.speak(result.reply, currentSettings.language, currentSettings.voiceTtsEnabled)
+            // Always animate mouth & gesturing hands smoothly for the reply duration even on silent emulators
+            val estimatedMs = (result.reply.length * 62L).coerceIn(1600L, 4800L)
+            _isSpeaking.value = true
+            val speakingFallbackJob = viewModelScope.launch {
+                delay(estimatedMs)
+                _isSpeaking.value = false
+            }
+            assistantEngine.speak(
+                text = result.reply,
+                language = currentSettings.language,
+                enabled = currentSettings.voiceTtsEnabled,
+                gender = currentSettings.companionGender,
+                onSpeakingChanged = { speaking ->
+                    if (!speaking) speakingFallbackJob.cancel()
+                    _isSpeaking.value = speaking
+                }
+            )
             result.newWeather?.let { newWeather ->
                 repository.setWeather(newWeather)
             }
@@ -293,6 +313,7 @@ class SukoonViewModel(application: Application) : AndroidViewModel(application) 
     fun setDarkTheme(enabled: Boolean) = viewModelScope.launch { repository.setDarkTheme(enabled) }
     fun setLanguage(lang: AppLanguage) = viewModelScope.launch { repository.setLanguage(lang) }
     fun setWallpaper(mode: WallpaperMode) = viewModelScope.launch { repository.setWallpaper(mode) }
+    fun setCompanionGender(gender: CompanionGender) = viewModelScope.launch { repository.setCompanionGender(gender) }
     fun setWeather(effect: WeatherEffect) = viewModelScope.launch { repository.setWeather(effect) }
     fun setTimeout(option: TimeoutOption) = viewModelScope.launch { repository.setTimeout(option) }
     fun setAutoUnlock(enabled: Boolean) = viewModelScope.launch { repository.setAutoUnlock(enabled) }

@@ -78,6 +78,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import com.example.data.local.LockWidgetEntity
 import com.example.data.model.AssistantMessage
+import com.example.data.model.CompanionGender
 import com.example.data.model.RobotEmotion
 import com.example.data.model.SystemTelemetry
 import com.example.data.model.UserSettings
@@ -89,6 +90,7 @@ import com.example.ui.components.PatternLockPad
 import com.example.ui.components.UnlockShockwaveOverlay
 import com.example.ui.wallpapers.AiCompanionCanvas
 import com.example.ui.wallpapers.AuroraFluxCanvas
+import com.example.ui.wallpapers.GestureCompanionCanvas
 import com.example.ui.wallpapers.GrassFieldCanvas
 import com.example.ui.wallpapers.KoiPondCanvas
 import com.example.ui.wallpapers.WeatherEffectsCanvas
@@ -104,12 +106,14 @@ fun LiveLockScreen(
     liveOverlayWidgets: List<LockWidgetEntity>,
     robotEmotion: RobotEmotion,
     isListening: Boolean,
+    isSpeaking: Boolean,
     lastMessage: AssistantMessage?,
     unlockRippleTrigger: Long,
     onExit: () -> Unit,
     onToggleAutoSim: () -> Unit,
     onUnlockSuccess: (method: String, label: String) -> Unit,
     onSwitchWallpaper: (WallpaperMode) -> Unit,
+    onSelectCompanionGender: (CompanionGender) -> Unit,
     onSwitchWeather: (WeatherEffect) -> Unit,
     onVoiceQuery: (String) -> Unit,
     onStartListening: () -> Unit,
@@ -174,6 +178,34 @@ fun LiveLockScreen(
                 dimScrim = settings.wallpaperDim
             )
 
+            WallpaperMode.GESTURE_COMPANION -> GestureCompanionCanvas(
+                gender = settings.companionGender,
+                language = settings.language,
+                emotion = robotEmotion,
+                isListening = isListening,
+                isSpeaking = isSpeaking,
+                lastMessage = lastMessage,
+                lowPowerMode = lowPower,
+                dimScrim = settings.wallpaperDim,
+                onSelectGender = onSelectCompanionGender,
+                onVoiceQuery = onVoiceQuery,
+                onMicClick = {
+                    if (isListening) {
+                        onStopListening()
+                    } else {
+                        val granted = ContextCompat.checkSelfPermission(
+                            context,
+                            Manifest.permission.RECORD_AUDIO
+                        ) == PackageManager.PERMISSION_GRANTED
+                        if (granted) onStartListening()
+                        else micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                    }
+                },
+                onUnlockTriggered = {
+                    onUnlockSuccess("GESTURE", strings.companionGenderLabel(settings.companionGender))
+                }
+            )
+
             WallpaperMode.AURORA_FLUX -> AuroraFluxCanvas(
                 lowPowerMode = lowPower,
                 dimScrim = settings.wallpaperDim
@@ -213,7 +245,7 @@ fun LiveLockScreen(
         }
 
         // 2. Draggable & Resizable Widget Layer (Full screen in Wall Watch, optional overlay on Live Walls)
-        if (isWatchMode || (settings.showWidgetsOnLiveWall && settings.activeWallpaper != WallpaperMode.AI_COMPANION)) {
+        if (isWatchMode || (settings.showWidgetsOnLiveWall && settings.activeWallpaper !in listOf(WallpaperMode.AI_COMPANION, WallpaperMode.GESTURE_COMPANION))) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -322,7 +354,7 @@ fun LiveLockScreen(
                     }
                 }
 
-                if (isWatchMode || settings.showWidgetsOnLiveWall) {
+                if (isWatchMode || (settings.showWidgetsOnLiveWall && settings.activeWallpaper !in listOf(WallpaperMode.AI_COMPANION, WallpaperMode.GESTURE_COMPANION))) {
                     Surface(
                         color = if (editWidgetsMode) MaterialTheme.colorScheme.primary else Color(0x990C111B),
                         shape = CircleShape,

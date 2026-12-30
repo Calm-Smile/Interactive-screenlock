@@ -25,6 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.WatchLater
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -49,6 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.R
+import com.example.data.model.CompanionGender
 import com.example.data.model.UserSettings
 import com.example.data.model.WallpaperMode
 import com.example.data.model.WeatherEffect
@@ -58,6 +60,7 @@ import com.example.util.LocalSukoonStrings
 fun AtmospheresScreen(
     settings: UserSettings,
     onSelectWallpaper: (WallpaperMode) -> Unit,
+    onSelectCompanionGender: (CompanionGender) -> Unit,
     onPreviewLive: (WallpaperMode) -> Unit,
     onSelectWeather: (WeatherEffect) -> Unit,
     onKoiCountChange: (Int) -> Unit,
@@ -127,17 +130,35 @@ fun AtmospheresScreen(
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize()
                             )
+                        } else if (mode == WallpaperMode.GESTURE_COMPANION) {
+                            Row(modifier = Modifier.fillMaxSize()) {
+                                AsyncImage(
+                                    model = R.drawable.img_companion_female_1798649872910,
+                                    contentDescription = strings.companionFemaleName,
+                                    placeholder = if (isPreview) painterResource(R.drawable.img_companion_female_1798649872910) else null,
+                                    error = if (isPreview) painterResource(R.drawable.img_companion_female_1798649872910) else null,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.weight(1f).fillMaxSize()
+                                )
+                                AsyncImage(
+                                    model = R.drawable.img_companion_male_1798649873690,
+                                    contentDescription = strings.companionMaleName,
+                                    placeholder = if (isPreview) painterResource(R.drawable.img_companion_male_1798649873690) else null,
+                                    error = if (isPreview) painterResource(R.drawable.img_companion_male_1798649873690) else null,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.weight(1f).fillMaxSize()
+                                )
+                            }
                         } else {
                             Box(
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .background(
-                                        if (mode == WallpaperMode.WALL_WATCH) {
-                                            Brush.radialGradient(
+                                        when (mode) {
+                                            WallpaperMode.WALL_WATCH -> Brush.radialGradient(
                                                 listOf(Color(0xFF1A2842), Color(0xFF0A0F1A), Color(0xFF04060A))
                                             )
-                                        } else {
-                                            Brush.linearGradient(
+                                            else -> Brush.linearGradient(
                                                 listOf(Color(0xFF07111C), Color(0xFF143538), Color(0xFF282012))
                                             )
                                         }
@@ -145,9 +166,15 @@ fun AtmospheresScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
-                                    imageVector = if (mode == WallpaperMode.WALL_WATCH) Icons.Rounded.WatchLater else Icons.Rounded.AutoAwesome,
+                                    imageVector = when (mode) {
+                                        WallpaperMode.WALL_WATCH -> Icons.Rounded.WatchLater
+                                        else -> Icons.Rounded.AutoAwesome
+                                    },
                                     contentDescription = null,
-                                    tint = if (mode == WallpaperMode.WALL_WATCH) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
+                                    tint = when (mode) {
+                                        WallpaperMode.WALL_WATCH -> MaterialTheme.colorScheme.primary
+                                        else -> MaterialTheme.colorScheme.secondary
+                                    },
                                     modifier = Modifier.size(54.dp)
                                 )
                             }
@@ -202,6 +229,20 @@ fun AtmospheresScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        if (mode == WallpaperMode.GESTURE_COMPANION) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                CompanionGender.entries.forEach { g ->
+                                    FilterChip(
+                                        selected = settings.companionGender == g,
+                                        onClick = { onSelectCompanionGender(g) },
+                                        label = {
+                                            Text(strings.companionGenderLabel(g), style = MaterialTheme.typography.labelMedium)
+                                        },
+                                        modifier = Modifier.testTag("style_gender_${g.id}")
+                                    )
+                                }
+                            }
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                             horizontalArrangement = Arrangement.spacedBy(10.dp)

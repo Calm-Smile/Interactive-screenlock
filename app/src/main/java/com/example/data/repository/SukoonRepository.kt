@@ -8,6 +8,7 @@ import com.example.data.local.TrustedZoneEntity
 import com.example.data.local.UnlockEventDao
 import com.example.data.local.UnlockEventEntity
 import com.example.data.model.AppLanguage
+import com.example.data.model.CompanionGender
 import com.example.data.model.TimeoutOption
 import com.example.data.model.UserSettings
 import com.example.data.model.WallpaperMode
@@ -59,6 +60,7 @@ class SukoonRepository(
     suspend fun setDarkTheme(enabled: Boolean) = prefs.setDarkTheme(enabled)
     suspend fun setLanguage(language: AppLanguage) = prefs.setLanguage(language)
     suspend fun setWallpaper(mode: WallpaperMode) = prefs.setWallpaper(mode)
+    suspend fun setCompanionGender(gender: CompanionGender) = prefs.setCompanionGender(gender)
     suspend fun setWeather(effect: WeatherEffect) = prefs.setWeather(effect)
     suspend fun setTimeout(option: TimeoutOption) = prefs.setTimeout(option)
     suspend fun setAutoUnlock(enabled: Boolean) = prefs.setAutoUnlock(enabled)

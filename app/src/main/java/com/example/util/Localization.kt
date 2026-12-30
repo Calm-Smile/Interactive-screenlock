@@ -2,6 +2,7 @@ package com.example.util
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.example.data.model.AppLanguage
+import com.example.data.model.CompanionGender
 import com.example.data.model.RobotEmotion
 import com.example.data.model.TimeoutOption
 import com.example.data.model.WallpaperMode
@@ -130,6 +131,13 @@ data class SukoonStrings(
     val touchHintKoi: String,
     val touchHintGrass: String,
     val touchHintAurora: String,
+    val touchHintGesture: String,
+    val gestureStageLabel: (Float) -> String,
+    val companionFemaleName: String,
+    val companionMaleName: String,
+    val companionStyleLabel: String,
+    val companionSpeakingNow: String,
+    val companionGenderLabel: (CompanionGender) -> String,
     val dragResizeHint: String,
     val chooseTimezone: String,
     val widgetName: (WidgetType) -> String,
@@ -178,6 +186,7 @@ private val EnglishStrings = SukoonStrings(
         when (mode) {
             WallpaperMode.KOI_POND -> "Obsidian Koi Pond"
             WallpaperMode.GRASS_FIELD -> "Moonlit Grass Field"
+            WallpaperMode.GESTURE_COMPANION -> "Gesture Companion"
             WallpaperMode.AI_COMPANION -> "Noor Offline AI"
             WallpaperMode.WALL_WATCH -> "Horology Wall Watch"
             WallpaperMode.AURORA_FLUX -> "Noir Aurora Flux"
@@ -187,6 +196,7 @@ private val EnglishStrings = SukoonStrings(
         when (mode) {
             WallpaperMode.KOI_POND -> "Articulated koi swarm gliding in midnight water with touch-steered ripples."
             WallpaperMode.GRASS_FIELD -> "Wind-swept nocturnal meadow that parts beneath your fingers with drifting fireflies."
+            WallpaperMode.GESTURE_COMPANION -> "Gesture-scrubbed anime-style companion that notices your touch, raises her hands, blushes & unlocks."
             WallpaperMode.AI_COMPANION -> "Expressive offline voice robot with live weather effects and emotional eyes."
             WallpaperMode.WALL_WATCH -> "Smart Launcher-style draggable, resizable widgets with gravity landscape rotation."
             WallpaperMode.AURORA_FLUX -> "Fluid kinetic dark silk ribbons emitting golden shockwaves on touch and unlock."
@@ -298,6 +308,21 @@ private val EnglishStrings = SukoonStrings(
     touchHintKoi = "Touch water to guide koi & send ripples",
     touchHintGrass = "Swipe across grass to bend the meadow",
     touchHintAurora = "Trace light ribbons across the dark glass",
+    touchHintGesture = "Swipe slowly to interact • Hold to freeze • Release to rebound",
+    gestureStageLabel = { p ->
+        when {
+            p < 0.14f -> "Calm • Resting"
+            p < 0.40f -> "Noticed your touch"
+            p < 0.65f -> "Raising hands"
+            p < 0.90f -> "Embarrassed"
+            else -> "Unlocking..."
+        }
+    },
+    companionFemaleName = "Layla",
+    companionMaleName = "Zayd",
+    companionStyleLabel = "Companion Character",
+    companionSpeakingNow = "Speaking...",
+    companionGenderLabel = { g -> if (g == CompanionGender.MALE) "Male • Zayd" else "Female • Layla" },
     dragResizeHint = "Drag widgets to move • Drag corner dot to resize",
     chooseTimezone = "Timezone",
     widgetName = { type ->
@@ -357,6 +382,7 @@ private val ArabicStrings = SukoonStrings(
         when (mode) {
             WallpaperMode.KOI_POND -> "بركة أسماك الكوي"
             WallpaperMode.GRASS_FIELD -> "حقل العشب الليلي"
+            WallpaperMode.GESTURE_COMPANION -> "الرفيقة التفاعلية"
             WallpaperMode.AI_COMPANION -> "نور — المساعد المحلي"
             WallpaperMode.WALL_WATCH -> "ساعة الحائط والإضافات"
             WallpaperMode.AURORA_FLUX -> "شفق الليل الحركي"
@@ -366,6 +392,7 @@ private val ArabicStrings = SukoonStrings(
         when (mode) {
             WallpaperMode.KOI_POND -> "سرب من أسماك الكوي يسبح في ماء داكن مع تموجات ماء تتحرك باتجاه لمستك."
             WallpaperMode.GRASS_FIELD -> "مرج ليلي تتمايل فيه الأعشاب مع الريح وتنحني تحت أصابعك بين اليراعات."
+            WallpaperMode.GESTURE_COMPANION -> "شخصية تفاعلية تستجيب لحركة إصبعك بالضبط: تلاحظك، ترفع يديها، تخجل، وتفتح القفل."
             WallpaperMode.AI_COMPANION -> "روبوت مساعد يعمل دون إنترنت بأوامر صوتية وتعابير عاطفية وتأثيرات طقس حية."
             WallpaperMode.WALL_WATCH -> "إضافات قابلة للسحب وتغيير الحجم بحرية مع دعم الوضع الأفقي والدوران بالجاذبية."
             WallpaperMode.AURORA_FLUX -> "موجات حريرية داكنة تنبض بالذهب والفيروز عند اللمس وعند فتح القفل."
@@ -477,6 +504,21 @@ private val ArabicStrings = SukoonStrings(
     touchHintKoi = "المس الماء لجذب أسماك الكوي وإرسال التموجات",
     touchHintGrass = "مرّر إصبعك فوق العشب لتحريك المرج",
     touchHintAurora = "تتبّع موجات النور فوق الزجاج الداكن",
+    touchHintGesture = "مرّر ببطء للتفاعل • ثبّت إصبعك للإيقاف • اتركها للعودة",
+    gestureStageLabel = { p ->
+        when {
+            p < 0.14f -> "هادئة • في مكانها"
+            p < 0.40f -> "لاحظت لمستك"
+            p < 0.65f -> "ترفع يديها خجلاً"
+            p < 0.90f -> "محرجة وخجولة"
+            else -> "جارٍ فتح القفل..."
+        }
+    },
+    companionFemaleName = "ليلى",
+    companionMaleName = "زيد",
+    companionStyleLabel = "شخصية الرفيق",
+    companionSpeakingNow = "يتحدث الآن...",
+    companionGenderLabel = { g -> if (g == CompanionGender.MALE) "شخصية شاب • زيد" else "شخصية فتاة • ليلى" },
     dragResizeHint = "اسحب الإضافة للتحريك • اسحب الزاوية لتغيير الحجم",
     chooseTimezone = "المنطقة الزمنية",
     widgetName = { type ->

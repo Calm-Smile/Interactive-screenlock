@@ -3,12 +3,22 @@ package com.example.data.model
 enum class WallpaperMode(val id: String) {
     KOI_POND("koi_pond"),
     GRASS_FIELD("grass_field"),
+    GESTURE_COMPANION("gesture_companion"),
     AI_COMPANION("ai_companion"),
     WALL_WATCH("wall_watch"),
     AURORA_FLUX("aurora_flux");
 
     companion object {
         fun fromId(id: String): WallpaperMode = entries.firstOrNull { it.id == id } ?: KOI_POND
+    }
+}
+
+enum class CompanionGender(val id: String) {
+    FEMALE("female"),
+    MALE("male");
+
+    companion object {
+        fun fromId(id: String): CompanionGender = entries.firstOrNull { it.id == id } ?: FEMALE
     }
 }
 
@@ -103,6 +113,7 @@ data class UserSettings(
     val darkTheme: Boolean = true,
     val language: AppLanguage = AppLanguage.ENGLISH,
     val activeWallpaper: WallpaperMode = WallpaperMode.KOI_POND,
+    val companionGender: CompanionGender = CompanionGender.FEMALE,
     val weatherEffect: WeatherEffect = WeatherEffect.RAIN,
     val timeoutOption: TimeoutOption = TimeoutOption.SEC_30,
     val autoUnlockEnabled: Boolean = true,

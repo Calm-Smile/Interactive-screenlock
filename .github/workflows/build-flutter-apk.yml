@@ -41,6 +41,14 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Compute monotonic Flutter build version
+        id: version
+        run: |
+          VC=$((100 + GITHUB_RUN_NUMBER))
+          VN="1.1.${GITHUB_RUN_NUMBER}"
+          echo "code=$VC" >> "$GITHUB_OUTPUT"
+          echo "name=$VN" >> "$GITHUB_OUTPUT"
+
       - name: Initialize Android platform files if absent
         run: |
           if [ ! -d android ]; then
@@ -52,15 +60,21 @@ jobs:
 
       - name: Build Flutter Debug APK
         if: ${{ github.event.inputs.build_mode == 'debug' }}
-        run: flutter build apk --debug
+        run: >
+          flutter build apk --debug
+          --build-name=${{ steps.version.outputs.name }}
+          --build-number=${{ steps.version.outputs.code }}
 
       - name: Build Flutter Release APK (Universal)
         if: ${{ github.event.inputs.build_mode != 'debug' }}
-        run: flutter build apk --release
+        run: >
+          flutter build apk --release
+          --build-name=${{ steps.version.outputs.name }}
+          --build-number=${{ steps.version.outputs.code }}
 
       - name: Upload Flutter APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sukoon-flutter-apk
+          name: sukoon-flutter-apk-v${{ steps.version.outputs.name }}
           path: flutter_app/build/app/outputs/flutter-apk/*.apk
           retention-days: 30
