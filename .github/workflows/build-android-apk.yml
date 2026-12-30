@@ -3,8 +3,13 @@ name: Build Android APK
 on:
   push:
     branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle.properties"
+      - ".github/workflows/build-android-apk.yml"
   workflow_dispatch:
     inputs:
       build_type:
@@ -15,6 +20,19 @@ on:
         options:
           - debug
           - release
+      runner:
+        description: "GitHub Runner Pool"
+        required: false
+        default: "ubuntu-24.04"
+        type: choice
+        options:
+          - ubuntu-24.04
+          - ubuntu-22.04
+          - ubuntu-latest
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -22,7 +40,8 @@ permissions:
 jobs:
   build-android:
     name: Assemble Sukoon Android APK
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.inputs.runner || 'ubuntu-24.04' }}
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
