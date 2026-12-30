@@ -1,0 +1,28 @@
+name: sukoon_lock_flutter
+description: "Sukoon — Minimalist dark screen lock with Android Auto link, offline AI companion with weather effects, interactive koi & grass live wallpapers, gravity Wall Watch widgets, and full English/Arabic RTL (Amiri font)."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+  local_auth: ^2.3.0
+  sensors_plus: ^6.0.1
+  flutter_tts: ^4.1.0
+  crypto: ^3.0.5
+  intl: ^0.19.0
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

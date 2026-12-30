@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Sukoon</string>
+    <string name="nav_home">Vault</string>
+    <string name="nav_lock">Lock View</string>
+    <string name="nav_styles">Atmospheres</string>
+    <string name="nav_zones">Auto Zones</string>
+    <string name="nav_settings">Settings</string>
+    <string name="status_locked">Protected</string>
+    <string name="status_unlocked">Unlocked</string>
+    <string name="auto_connected">Android Auto Linked</string>
+    <string name="auto_disconnected">Standby — Ready to Link</string>
+</resources>

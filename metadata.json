@@ -1,0 +1,6 @@
+{
+  "name": "Sukoon",
+  "description": "Minimalist nocturnal screen lock with Android Auto hands-free unlock, offline voice AI companion with weather effects, interactive koi & grass live wallpapers, and gravity-rotating Wall Watch widgets in English and Arabic (Amiri).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

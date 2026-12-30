@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">سكون</string>
+    <string name="nav_home">الخزينة</string>
+    <string name="nav_lock">شاشة القفل</string>
+    <string name="nav_styles">الأجواء</string>
+    <string name="nav_zones">المركبات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="status_locked">محمي</string>
+    <string name="status_unlocked">مفتوح</string>
+    <string name="auto_connected">متصل بأندرويد أوتو</string>
+    <string name="auto_disconnected">جاهز للاتصال</string>
+</resources>
